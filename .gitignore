@@ -11,10 +11,6 @@ frontend/node_modules/
 frontend/.next/
 frontend/out/
 
-data/train/*
-!data/train/.gitkeep
-data/test/*
-!data/test/.gitkeep
 models/*
 !models/.gitkeep
 reports/figures/*
