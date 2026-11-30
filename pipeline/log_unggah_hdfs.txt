@@ -1,0 +1,10 @@
+Citra mentah tersimpan di hdfs://127.0.0.1:8020/bananasense/raw
+  train mentah            392 file    1.66 MB
+  train setengah-matang   484 file    1.93 MB
+  train matang            235 file    0.99 MB
+  train terlalu-matang    379 file    1.82 MB
+  test  mentah             99 file    0.41 MB
+  test  setengah-matang   122 file    0.49 MB
+  test  matang             59 file    0.24 MB
+  test  terlalu-matang     95 file    0.46 MB
+Total: 1865 citra

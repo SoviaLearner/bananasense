@@ -1,0 +1,72 @@
+# Klaster lokal untuk pipeline preprocessing BananaSense:
+#   HDFS (namenode + datanode)  -> menyimpan citra mentah
+#   Spark (master + worker)     -> ekstraksi 63 fitur secara terdistribusi
+#   PostgreSQL                  -> menyimpan hasil ekstraksi dan seleksi RFE
+#   pipeline                    -> menjalankan unggah_hdfs -> ekstraksi_spark -> seleksi_rfe
+#
+# Jalankan dari folder pipeline/docker:
+#   docker compose up -d namenode datanode postgres spark-master spark-worker
+#   docker compose run --rm pipeline
+#
+# Web UI: HDFS http://localhost:9870 | Spark http://localhost:8080
+services:
+  namenode:
+    image: apache/hadoop:3
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports: ["9870:9870", "8020:8020"]
+    env_file: [./hadoop.env]
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+    volumes: ["namenode:/tmp/hadoop-root/dfs/name"]
+
+  datanode:
+    image: apache/hadoop:3
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file: [./hadoop.env]
+    depends_on: [namenode]
+    volumes: ["datanode:/tmp/hadoop-hadoop/dfs/data"]
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bananasense
+      POSTGRES_USER: bananasense
+      POSTGRES_PASSWORD: bananasense
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  spark-master:
+    build: {context: ../.., dockerfile: pipeline/docker/Dockerfile}
+    image: bananasense-pipeline
+    hostname: spark-master
+    command: ["spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports: ["8080:8080", "7077:7077"]
+
+  spark-worker:
+    image: bananasense-pipeline
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--cores", "2", "--memory", "2g"]
+    depends_on: [spark-master]
+    deploy:
+      replicas: 2
+
+  pipeline:
+    image: bananasense-pipeline
+    hostname: pipeline
+    depends_on: [namenode, datanode, postgres, spark-master, spark-worker]
+    environment:
+      HDFS_URI: hdfs://namenode:8020
+      HADOOP_USER_NAME: hadoop
+      SPARK_MASTER: spark://spark-master:7077
+      SPARK_DRIVER_HOST: pipeline
+      PGHOST: postgres
+      LOCAL_DATA_DIR: /app/data
+    volumes: ["../..:/app"]
+    working_dir: /app
+    command: ["sh", "-c", "python -m pipeline.unggah_hdfs && python -m pipeline.ekstraksi_spark && python -m pipeline.seleksi_rfe"]
+
+volumes:
+  namenode:
+  datanode:
+  pgdata:

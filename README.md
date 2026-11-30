@@ -20,6 +20,20 @@ data/
     └── terlalu-matang/
 ```
 
+## Pipeline preprocessing: HDFS → Spark → RFE → PostgreSQL
+
+Sebelum dianalisis model, data melewati ekstraksi dan seleksi fitur (detail di `pipeline/README.md`):
+
+1. `python -m pipeline.unggah_hdfs` — citra mentah (belum di-preprocessing) disimpan ke HDFS `/bananasense/raw`.
+2. `python -m pipeline.ekstraksi_spark` — Spark membaca citra dari HDFS dan mengekstraksi 63 fitur numerik (warna RGB/HSV, histogram HSV, tekstur GLCM) secara terdistribusi, lalu menyimpannya ke PostgreSQL.
+3. `python -m pipeline.seleksi_rfe` — Recursive Feature Elimination (Random Forest, jumlah fitur dipilih RFECV) memilih fitur dengan importance tertinggi; hasilnya disimpan ke PostgreSQL (`rfe_kurva`, `rfe_peringkat`, `fitur_terpilih`).
+
+Klaster HDFS + Spark + PostgreSQL untuk uji lokal tersedia di `pipeline/docker/docker-compose.yml`.
+
+## Eksperimen model hybrid
+
+`experiments/eksperimen_hybrid_cnn.ipynb` membaca citra dari HDFS dan fitur terpilih dari PostgreSQL. Notebook ini mengoptimasi parameter CNN, melatih CNN + LSTM, CNN + AlexNet, dan CNN + BiLSTM (dua input: citra + fitur), lalu memilih best model dengan Categorical Cross-Entropy, Focal Loss, PR Curve, dan MCC. Hasil eksekusinya ada di `experiments/eksperimen_hybrid_cnn_hasil.ipynb` dan `experiments/hasil_eksperimen/`.
+
 ## Instalasi
 
 ```powershell

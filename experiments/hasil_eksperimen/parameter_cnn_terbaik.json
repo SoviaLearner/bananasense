@@ -1,0 +1,15 @@
+{
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "batch": 32,
+  "activation": "relu",
+  "filters": [
+    32,
+    64,
+    128
+  ],
+  "kernel": 3,
+  "dense": 128,
+  "dropout": 0.5,
+  "loss": "CCE"
+}

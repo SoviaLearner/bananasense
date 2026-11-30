@@ -1,0 +1,110 @@
+{
+  "best_model": "CNN + LSTM",
+  "fitur_rfe": [
+    "hsv_H_mean",
+    "rgb_R_mean",
+    "rgb_G_mean",
+    "hist_H_1",
+    "hist_H_0",
+    "hsv_V_mean",
+    "glcm_contrast_d1",
+    "glcm_dissimilarity_d2",
+    "hist_V_1",
+    "hist_V_6",
+    "hist_V_5",
+    "glcm_contrast_d2",
+    "glcm_dissimilarity_d1",
+    "glcm_contrast_d4",
+    "glcm_dissimilarity_d4",
+    "rgb_B_mean",
+    "hist_V_2",
+    "hsv_S_skew",
+    "hist_V_7",
+    "rgb_R_std",
+    "hist_V_4",
+    "hist_V_3"
+  ],
+  "parameter_cnn": {
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "batch": 32,
+    "activation": "relu",
+    "filters": [
+      32,
+      64,
+      128
+    ],
+    "kernel": 3,
+    "dense": 128,
+    "dropout": 0.5,
+    "loss": "CCE"
+  },
+  "test": {
+    "CNN + LSTM": {
+      "CCE": 0.042100757360458374,
+      "Focal Loss": 0.002167972270399332,
+      "AUC-PR (macro)": 0.9996107456611483,
+      "MCC": 0.9856053751889163,
+      "Akurasi (info)": 0.9893333333333333,
+      "Epoch terbaik": 35.0,
+      "Epoch dijalankan": 40.0,
+      "Parameter": 1210116.0,
+      "Waktu (detik)": 431.9
+    },
+    "CNN + AlexNet": {
+      "CCE": 0.05153081193566322,
+      "Focal Loss": 0.005551715847104788,
+      "AUC-PR (macro)": 0.9971092848507042,
+      "MCC": 0.971039033939433,
+      "Akurasi (info)": 0.9786666666666667,
+      "Epoch terbaik": 11.0,
+      "Epoch dijalankan": 19.0,
+      "Parameter": 1862276.0,
+      "Waktu (detik)": 279.1
+    },
+    "CNN + BiLSTM": {
+      "CCE": 0.05987139046192169,
+      "Focal Loss": 0.002327777910977602,
+      "AUC-PR (macro)": 0.9981538085563298,
+      "MCC": 0.9782686507046472,
+      "Akurasi (info)": 0.984,
+      "Epoch terbaik": 14.0,
+      "Epoch dijalankan": 22.0,
+      "Parameter": 2325252.0,
+      "Waktu (detik)": 326.8
+    },
+    "CNN teroptimasi + fitur": {
+      "CCE": 0.07424722611904144,
+      "Focal Loss": 0.005347895435988903,
+      "AUC-PR (macro)": 0.9905393884143011,
+      "MCC": 0.9674616063323697,
+      "Akurasi (info)": 0.976,
+      "Epoch terbaik": 15.0,
+      "Epoch dijalankan": 23.0,
+      "Parameter": 119940.0,
+      "Waktu (detik)": 212.0
+    },
+    "CNN citra saja": {
+      "CCE": 0.07454776763916016,
+      "Focal Loss": 0.004022275097668171,
+      "AUC-PR (macro)": 0.9930333875292947,
+      "MCC": 0.9712261492143016,
+      "Akurasi (info)": 0.9786666666666667,
+      "Epoch terbaik": 28.0,
+      "Epoch dijalankan": 36.0,
+      "Parameter": 110276.0,
+      "Waktu (detik)": 322.1
+    },
+    "MLP 22 fitur RFE saja": {
+      "CCE": 0.08834618330001831,
+      "Focal Loss": 0.007699052337557077,
+      "AUC-PR (macro)": 0.98845056884251,
+      "MCC": 0.9528982344320163,
+      "Akurasi (info)": 0.9653333333333334,
+      "Epoch terbaik": 8.0,
+      "Epoch dijalankan": 16.0,
+      "Parameter": 10308.0,
+      "Waktu (detik)": 2.3
+    }
+  }
+}

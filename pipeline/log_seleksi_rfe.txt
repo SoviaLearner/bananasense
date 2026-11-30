@@ -1,0 +1,37 @@
+Data RFE: 1192 citra train x 63 fitur (validasi dan test tidak dipakai)
+RFECV: MCC terbaik 0.9581 ± 0.0123 pada 62 fitur; ambang 1-SE = 0.9526 -> 22 fitur
+
+RFE memilih 22 dari 63 fitur; tersimpan di PostgreSQL (rfe_kurva, rfe_peringkat, fitur_terpilih: 1865 baris)
+               total  terpilih
+kelompok                      
+Histogram HSV     24         9
+Tekstur GLCM      15         6
+Warna HSV         12         3
+Warna RGB         12         4
+
+Fitur terpilih (urut dari yang paling akhir dieliminasi):
+   1. hsv_H_mean               Warna HSV      importance 0.133
+   2. rgb_R_mean               Warna RGB      importance 0.099
+   3. rgb_G_mean               Warna RGB      importance 0.126
+   4. hist_H_1                 Histogram HSV  importance 0.102
+   5. hist_H_0                 Histogram HSV  importance 0.086
+   6. hsv_V_mean               Warna HSV      importance 0.063
+   7. glcm_contrast_d1         Tekstur GLCM   importance 0.036
+   8. glcm_dissimilarity_d2    Tekstur GLCM   importance 0.032
+   9. hist_V_1                 Histogram HSV  importance 0.027
+  10. hist_V_6                 Histogram HSV  importance 0.060
+  11. hist_V_5                 Histogram HSV  importance 0.043
+  12. glcm_contrast_d2         Tekstur GLCM   importance 0.031
+  13. glcm_dissimilarity_d1    Tekstur GLCM   importance 0.042
+  14. glcm_contrast_d4         Tekstur GLCM   importance 0.024
+  15. glcm_dissimilarity_d4    Tekstur GLCM   importance 0.019
+  16. rgb_B_mean               Warna RGB      importance 0.013
+  17. hist_V_2                 Histogram HSV  importance 0.012
+  18. hsv_S_skew               Warna HSV      importance 0.012
+  19. hist_V_7                 Histogram HSV  importance 0.011
+  20. rgb_R_std                Warna RGB      importance 0.008
+  21. hist_V_4                 Histogram HSV  importance 0.012
+  22. hist_V_3                 Histogram HSV  importance 0.009
+
+Random Forest di data validasi: 63 fitur -> akurasi 0.9698, MCC 0.9593 | 22 fitur -> akurasi 0.9631, MCC 0.9501
+Selesai dalam 202.4 detik

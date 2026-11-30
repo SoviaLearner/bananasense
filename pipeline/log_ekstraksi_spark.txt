@@ -1,0 +1,10 @@
+Membaca 1865 citra dari hdfs://127.0.0.1:8020/bananasense/raw -> 8 partisi Spark
+Citra per partisi: {0: 233, 1: 233, 2: 233, 3: 233, 4: 234, 5: 233, 6: 233, 7: 233}
+Ekstraksi selesai: 1865 citra x 63 fitur (50.4 detik)
+Tersimpan di PostgreSQL: tabel citra_mentah dan fitur_ekstraksi
+split            train  val  test
+label                            
+mentah             314   78    99
+setengah-matang    387   97   122
+matang             188   47    59
+terlalu-matang     303   76    95
