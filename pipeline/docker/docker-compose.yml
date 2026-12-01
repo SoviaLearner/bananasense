@@ -8,7 +8,7 @@
 #   docker compose up -d namenode datanode postgres spark-master spark-worker
 #   docker compose run --rm pipeline
 #
-# Web UI: HDFS http://localhost:9870 | Spark http://localhost:8080
+# Web UI: HDFS namenode http://localhost:9870 | HDFS datanode http://localhost:9864 | Spark http://localhost:8080
 services:
   namenode:
     image: apache/hadoop:3
@@ -19,14 +19,31 @@ services:
     environment:
       ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
     volumes: ["namenode:/tmp/hadoop-root/dfs/name"]
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -report >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
 
   datanode:
     image: apache/hadoop:3
     hostname: datanode
     command: ["hdfs", "datanode"]
+    # Web UI (9864) dan port transfer data (9866/9867) wajib di-publish juga,
+    # kalau tidak datanode tidak bisa diakses dari luar container meski berjalan normal.
+    ports: ["9864:9864", "9866:9866", "9867:9867"]
     env_file: [./hadoop.env]
-    depends_on: [namenode]
+    depends_on:
+      namenode:
+        condition: service_healthy
     volumes: ["datanode:/tmp/hadoop-hadoop/dfs/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -report | grep -q 'Live datanodes ([1-9]' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
 
   postgres:
     image: postgres:16
@@ -54,7 +71,12 @@ services:
   pipeline:
     image: bananasense-pipeline
     hostname: pipeline
-    depends_on: [namenode, datanode, postgres, spark-master, spark-worker]
+    depends_on:
+      namenode: {condition: service_healthy}
+      datanode: {condition: service_healthy}
+      postgres: {condition: service_started}
+      spark-master: {condition: service_started}
+      spark-worker: {condition: service_started}
     environment:
       HDFS_URI: hdfs://namenode:8020
       HADOOP_USER_NAME: hadoop

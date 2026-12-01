@@ -34,6 +34,8 @@ Klaster HDFS + Spark + PostgreSQL untuk uji lokal tersedia di `pipeline/docker/d
 
 `experiments/eksperimen_hybrid_cnn.ipynb` membaca citra dari HDFS dan fitur terpilih dari PostgreSQL. Notebook ini mengoptimasi parameter CNN, melatih CNN + LSTM, CNN + AlexNet, dan CNN + BiLSTM (dua input: citra + fitur), lalu memilih best model dengan Categorical Cross-Entropy, Focal Loss, PR Curve, dan MCC. Hasil eksekusinya ada di `experiments/eksperimen_hybrid_cnn_hasil.ipynb` dan `experiments/hasil_eksperimen/`.
 
+Best model (CNN + LSTM) dari eksperimen ini juga yang dipakai `backend/api.py` untuk endpoint `/api/predict` (lihat `backend/README.md` bagian "Model prediksi").
+
 ## Instalasi
 
 ```powershell

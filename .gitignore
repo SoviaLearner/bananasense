@@ -23,3 +23,4 @@ reports/figures/*
 !frontend/package-lock.json
 !frontend/tsconfig.json
 !experiments/hasil_eksperimen/*.json
+!models/fitur_rfe.json

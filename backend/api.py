@@ -18,6 +18,7 @@ from src.bananasense.config import (  # noqa: E402
     LABELS_PATH,
     METRICS_PATH,
     MODEL_PATH,
+    RFE_FEATURES_PATH,
     TEST_DIR,
     TRAIN_DIR,
 )
@@ -103,7 +104,10 @@ async def predict(file: UploadFile = File(...)):
     image_bytes = await file.read()
     try:
         labels = read_huggingface_json(LABELS_PATH, "class_names.json", CLASS_NAMES)
-        best, results = predict_image(image_bytes, model, labels)
+        # Hanya dipakai kalau model yang dimuat dua-input (CNN+LSTM hasil eksperimen); diabaikan
+        # otomatis oleh predict_image() kalau model satu-input (citra saja).
+        feature_names = read_huggingface_json(RFE_FEATURES_PATH, "fitur_rfe.json", [])
+        best, results = predict_image(image_bytes, model, labels, feature_names=feature_names)
     except Exception as error:
         raise HTTPException(status_code=400, detail=f"Gambar tidak dapat diproses: {error}") from error
     return {"filename": file.filename, "prediction": best, "probabilities": results}
